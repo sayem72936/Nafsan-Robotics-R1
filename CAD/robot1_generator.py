@@ -592,14 +592,6 @@ def line_sensor_bracket():
     return m - union(cut)
 
 
-def sensor_holder_test():
-    """Fit test for the HC-SR04 holder: the front of the shell with the eye holes, stop pads, ribs
-    and the 2 hook fingers, on a strip of roof. Prints roof-down like the shell (about 30 min)."""
-    s = body_shell().translate((0, 0, -PLATE_T))
-    z0 = SHELL_H - SHELL_WALL - SR04_BOARD[1] - 4.0
-    return s ^ box(PLATE_X - 17.5, PLATE_X + 5.0, -29.0, 29.0, z0, SHELL_H + 1.0)
-
-
 def wheel_profile(style=None):
     """(r, z) outline of the wheel rim, revolved around the axle."""
     W = RIM_W
@@ -924,7 +916,6 @@ def main():
     save_stl(on_bed(flip_z(bumper)), "05_front_bumper.stl")
     save_stl(on_bed(lsb.rotate((90, 0, 0))), "06_line_sensor_bracket_optional.stl")
     save_stl(on_bed(spc), "07_board_spacers_x8.stl")
-    save_stl(on_bed(flip_z(sensor_holder_test())), "08b_FIT_TEST_sensor_holder.stl")
 
     asm_parts, colours = build_assembly(plate, shell, wheel, tire, bumper, lsb)
     save_stl(union(list(asm_parts.values())), "00_ASSEMBLY_PREVIEW_do_not_print.stl")
