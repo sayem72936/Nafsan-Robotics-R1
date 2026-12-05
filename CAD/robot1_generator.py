@@ -29,7 +29,9 @@ import text3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-STL_DIR = os.path.join(ROOT, "STL")
+# every generated STL goes to CAD/build/ (working files, not on GitHub); CAD/release.py copies the
+# final print beds into STL/
+STL_DIR = os.path.join(ROOT, "CAD", "build")
 IMG_DIR = os.path.join(ROOT, "Images")
 
 # ============================ PARAMETERS ===================================

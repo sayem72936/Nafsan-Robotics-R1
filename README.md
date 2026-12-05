@@ -1,13 +1,13 @@
 # NAFSAN ROBOTICS R1 – 3D-printed Bluetooth 4WD robot
 
-![Robot 1](Images/robot1_front_view.png)
+![NAFSAN ROBOTICS R1](STL/preview_1_finished_robot.png)
 
 A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sensor is its eyes, it has a grille mouth, headlights and tail lights, and you drive it from an Android phone over Bluetooth.
 
 | Folder | What's inside |
 |---|---|
-| `STL/` | Printable parts. They're already in print orientation, so load and slice. |
-| `CAD/robot1_generator.py` | The parametric source. Edit numbers and run `python robot1_generator.py` to rebuild every STL. |
+| `STL/` | **The final print files: 2 print beds (200 × 200 mm)**, already laid out and in print orientation, plus 3 preview pictures. Load and slice. |
+| `CAD/robot1_generator.py` | The parametric source. Edit numbers and run it (then `bed_layouts.py`, `shell_v2.py` and `release.py`) to rebuild the print files. Working files go to `CAD/build/`. |
 | `Arduino/Robot1_BT_Car/` | Arduino Uno sketch. It compiles cleanly: 8.4 KB flash, 363 B RAM. |
 | `PhoneApp/Robot1_Controller.aia` | Android controller app as an MIT App Inventor project. `build_aia.py` regenerates it. |
 | `Images/` | Rendered previews, the 2D design sheet (`robot1_2D_design_sheet.png`) and the wiring diagram. |
@@ -43,18 +43,22 @@ A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sen
 
 ## 2. Printing
 
-| File | Qty | Material | Settings | Supports |
-|---|---|---|---|---|
-| `08_FIT_TEST_print_first.stl` | 1 | PLA | 0.2 mm, 3 walls, 20 % infill, about 15–20 min. **Print this first.** | none |
-| `08b_FIT_TEST_sensor_holder.stl` | 1 | PLA | 0.2 mm, 3 walls, about 30 min. Prints roof-down like the shell. **Print before the shell.** | none |
-| `01_chassis_plate.stl` | 1 | PLA | 0.2 mm, 3 walls, 25 % infill | none |
-| `02_body_shell.stl` | 1 | PLA (orange looks great) | 0.2 mm, 3 walls, 15 % infill. Prints roof-down. | none (all overhangs ≤ 45°, every bridge under 5 mm) |
-| `05_front_bumper.stl` | 1 | PLA (dark grey looks good) | 0.2 mm, 3 walls | none |
-| `06_line_sensor_bracket_optional.stl` | 1 | PLA | 0.2 mm, 3 walls | none |
-| `07_board_spacers_x8.stl` | 1 | PLA | 0.2 mm, 100 % infill | none |
+Print everything in **2 jobs**. Both files are in `STL/`, already laid out for a 200 × 200 mm bed (each layout fits inside 190 × 190 mm), with every part in its print orientation:
 
-All parts fit a 220 × 220 mm bed. The largest is the plate at 175 × 95 mm.
-Everything prints in **PLA**. The robot uses the **wheels that came with your TT motors**, so there are no wheels to print.
+| File | What's on the bed | Layout size | Settings | Supports |
+|---|---|---|---|---|
+| `NAFSAN_R1_BED_1_plate_spacers_bracket.stl` | Chassis plate + 8 board spacers + line-sensor bracket | 175 × 136 × 40 mm | PLA, 0.2 mm, 3 walls, 25 % infill | none |
+| `NAFSAN_R1_BED_2_shell_v2_bumper.stl` | Honeycomb body shell (roof-down) + front bumper | 177 × 127 × 52 mm | PLA, 0.2 mm, 3 walls, 15 % infill | none (all overhangs ≤ 45°, every bridge under 5 mm) |
+
+| Finished robot | Bed 1 | Bed 2 |
+|---|---|---|
+| ![finished robot](STL/preview_1_finished_robot.png) | ![bed 1](STL/preview_2_BED_1_plate_spacers_bracket.png) | ![bed 2](STL/preview_3_BED_2_shell_v2_bumper.png) |
+
+- Orange looks great for the shell, dark grey for the plate and bumper.
+- Not using line-follow mode? In the slicer, split BED 1 into parts ("Split to objects" in Orca or Creality Print) and delete the bracket.
+- The spacers get the same 25 % infill as the plate. That's fine for them. For 100 % infill, set a per-object override in the slicer.
+- The plate prints upside down, so the roof of the HC-05 pocket is a flat 16 mm bridge. PLA bridges that fine; no supports needed.
+- The robot uses the **wheels that came with your TT motors**, so there are no wheels to print.
 
 ### Branding
 
@@ -73,54 +77,7 @@ The printed parts carry engraved **NAFSAN ROBOTICS R1** lettering. Nothing extra
 - To make the letters stand out, rub white acrylic paint or a paint marker into them and wipe the surface clean straight away (the pictures show them painted).
 - The text comes from `BRAND_TOP`, `BRAND_SUB` and `MODEL` at the top of `CAD/robot1_generator.py`. It uses the Windows fonts Arial Bold and Arial Black. If they're missing, the roof gets the old block "R1" instead.
 
-### Combined beds: print everything in 2 jobs
-
-`STL/Combined_beds_200x200/` holds the same parts laid out together. Each layout fits inside 190 × 190 mm, the parts are at least 10 mm apart, and every part keeps its print orientation. The single-part files above are unchanged, so use whichever you prefer.
-
-| File | What's on the bed | Layout size | Settings |
-|---|---|---|---|
-| `BED_1_chassis_spacers_linebracket.stl` | Chassis plate + 8 board spacers + line-sensor bracket | 175 × 136 × 40 mm | 0.2 mm, 3 walls, 25 % infill |
-| `BED_2_body_shell_bumper.stl` | Body shell (roof-down) + front bumper | 177 × 128 × 52 mm | 0.2 mm, 3 walls, 15 % infill |
-
-- Print the fit test (`08_FIT_TEST_print_first.stl`) on its own first.
-- Not using line-follow mode? In the slicer, split BED 1 into parts ("Split to objects" in Orca or Creality Print) and delete the bracket.
-- The spacers get the same 25 % infill as the plate. That's fine for them. For 100 % infill, set a per-object override in the slicer.
-- `CAD/bed_layouts.py` rebuilds both beds.
-
-![Bed 1: chassis plate, spacers and line-sensor bracket](Images/bed_1_layout.png)
-
-![Bed 2: body shell and front bumper](Images/bed_2_layout.png)
-
-No stock wheels? Print `optional_wheel_PLA_x4_if_no_stock_wheels.stl` 4 times (PLA, 4 walls, 20 % infill, face-down). PLA alone is slippery, so stretch 2 rubber O-rings (60 mm inside diameter, 3 mm thick) or 2 wide rubber bands into the grooves of each wheel. Then set `WHEEL_STYLE = "pla"` in the generator and run it again; the robot sits 3 mm higher on these wheels.
-
-## 3. Check your parts before printing (takes 2 minutes)
-
-### Fit test piece (print this first)
-
-![Fit test piece](Images/part_fit_test.png)
-
-`STL/08_FIT_TEST_print_first.stl` is a small plate with the critical fits from the real parts. Print it in PLA with your normal settings, then check each fit:
-
-| Feature | How to check it | If it doesn't fit |
-|---|---|---|
-| **3 wheel hubs** (only matters if you print the optional PLA wheels; skip with stock wheels). The small bumps in front of each hub show which is which: 1 bump is tight (−0.1 mm), 2 bumps is the default, 3 bumps is loose (+0.1 mm). | Push a TT motor's shaft into each hub. Pick the one that goes on firmly by hand and doesn't wobble. | Change `SHAFT_D` and `SHAFT_FLAT` by the same amount: −0.1 for the 1-bump hub, +0.1 for the 3-bump hub. The 2-bump hub means no change. |
-| **Motor bracket.** It's the same as on the chassis. | Lay a TT motor on the flat area behind the bracket, with its top face down and its holes facing the bracket. Push an M3 screw through the motor and the slot, and an M3 nut into the hex trap. | Screw misses the slot up or down: measure your motor and set `MOTOR_HOLE_DZ` / `MOTOR_HEIGHT`. Screw misses sideways by more than 3 mm: set `MOTOR_HOLE_DX`. Nut won't go in: the 5.7 mm hex is tight on your printer. |
-| **2 big holes.** These are the HC-SR04 eyes. | Push the ultrasonic sensor's two transducers through both holes. | Set `EYE_DY` (half the centre-to-centre spacing) or `EYE_HOLE_R`. |
-| **M3 hole and column.** | An M3 screw should pass freely through the hole and self-tap firmly into the column. | Change `M3` or `M3_TAP` in steps of 0.1. |
-
-### Sensor-holder test piece (print before the shell)
-
-![Sensor-holder test piece](Images/part_fit_test_sensor_holder.png)
-
-`STL/08b_FIT_TEST_sensor_holder.stl` is just the front of the body shell: the eye holes, the stop pads and the 2 hook fingers, on a strip of roof. It's the same in v1 and v2. Hold it roof-down, like the shell on your bench:
-
-| Check | What should happen | If it doesn't |
-|---|---|---|
-| **Fit.** Put the HC-SR04 in behind the fingers, transducers facing the holes, and push it forward. | It clicks in behind both hooks. Both eyes stick out of the holes by about 2.5 mm, and the board doesn't rattle. | Eyes don't line up: set `EYE_DY`. Eyes stick out too little or too much: set `SR04_CAN` (the length of your transducers). Board front hits the wall: increase `SR04_GAP`. |
-| **Hold.** Shake it gently, board side down. | The sensor stays in. | The hooks are too weak for your printer: print with 4 walls. |
-| **Remove.** Press both eyes from the front with your thumbs. | The board pops out backwards; nothing breaks. | Too tight: bend the fingers outwards a little while you press. |
-
-If everything fits, print the real parts. If you changed a value, run `python CAD/robot1_generator.py` to rebuild all STLs.
+## 3. Before printing: check your measurements
 
 ### Measurements in the generator
 
@@ -161,7 +118,7 @@ To regenerate: `pip install manifold3d numpy` and then `python robot1_generator.
 
 **Tools:** small Phillips and Allen (2.5 mm) screwdrivers, pliers or a 5.5 mm nut driver, soldering iron, side cutters.
 
-**Before you start:** solder 2 wires (red and black, about 15 cm) to each motor's terminals. Print and check the fit test first (section 3).
+**Before you start:** solder 2 wires (red and black, about 15 cm) to each motor's terminals. Check your motor and board measurements first (section 3).
 
 ![Which part goes where](Images/guide/guide_00_parts_map.png)
 
@@ -328,7 +285,7 @@ The app layout:
 | The motors hum but don't turn | The speed is too low or the battery is flat. Use the slider at 5 or more, or charge the 18650s. |
 | The Uno resets when the motors start | The battery is weak. Make sure grounds are common, and add a 470 µF capacitor across L298N 12V/GND. |
 | The robot stops in front of nothing | The ultrasonic sensor is seeing the floor or a tilted wall. Make sure the sensor has clicked in behind both hooks, with both eyes fully in their holes. |
-| A wheel is loose on the shaft | Fit the small screw that came with the wheels through the hub into the shaft. For the optional PLA wheels, reduce `SHAFT_D` / `SHAFT_FLAT` by 0.1 and reprint. |
+| A wheel is loose on the shaft | Fit the small screw that came with the wheels through the hub into the shaft. |
 
 ![underside](Images/robot1_underside.png)
 
