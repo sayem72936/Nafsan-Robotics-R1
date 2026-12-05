@@ -1,0 +1,40 @@
+NAFSAN ROBOTICS R1 - licence
+Copyright (c) 2026 NAFSAN ROBOTICS
+
+This project uses two licences.
+
+1. Hardware designs, pictures and documentation
+   Everything in STL/, Images/, the build guide PDF and README.md is licensed under the
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence
+   (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+   You may print, build, change and share the robot for personal, school and other
+   non-commercial use, as long as you credit "NAFSAN ROBOTICS R1" and share your changes
+   under the same licence. Selling the printed parts, kits or robots made from these files
+   needs written permission from NAFSAN ROBOTICS.
+
+2. Code
+   Everything in CAD/ (Python), Arduino/ and PhoneApp/ is licensed under the MIT licence below.
+
+--------------------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 NAFSAN ROBOTICS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
