@@ -148,7 +148,7 @@ To regenerate: `pip install manifold3d numpy` and then `python robot1_generator.
 2. Put a printed spacer on each of the 8 board holes: 4 for the Uno (rear) and 4 for the L298N (front).
 3. Put the **Uno** on its 4 spacers with the **USB and power jack facing the rear** edge.
 4. Put the **L298N** on its 4 spacers with the **heatsink at the front** and the blue motor terminals facing left and right.
-5. Screw each board down with 4 × M3 × 10 from the top. The screws cut their own thread in the plate's 2.6 mm holes, so no nuts are needed underneath and the battery holder sits flat. Turn them gently until the board is held; overtightening strips the PLA.
+5. Screw each board down with 4 × M3 × 10 from the top. The screws cut their own thread in the plate's 2.9 mm holes, so no nuts are needed underneath and the battery holder sits flat. Turn them gently until the board is held; overtightening strips the PLA.
 
 ### Step 4: HC-05 and motor wires
 
@@ -186,7 +186,7 @@ To regenerate: `pip install manifold3d numpy` and then `python robot1_generator.
 
 1. Do all the wiring in section 5 now. Wire the switch, LEDs and HC-SR04 with long enough leads (about 20 cm) that the shell can sit beside the chassis while you work.
 2. Check that no wire is pinched, then lower the shell onto the plate. It has the same outline as the plate and sits flat on top, with no lip or clips.
-3. Inside, the shell has **4 screw posts** (7 mm across, each with a 2.6 mm pilot hole): 2 short ones near the front, just inside the front motors (held by a rib from the front wall), and 2 at the rear corners, where they merge into the sloped rear wall. Line them up with the 4 matching 3.4 mm holes in the plate.
+3. Inside, the shell has **4 screw posts** (7 mm across, each with a 2.9 mm pilot hole): 2 short ones near the front, just inside the front motors (held by a rib from the front wall), and 2 at the rear corners, where they merge into the sloped rear wall. Line them up with the 4 matching 3.4 mm holes in the plate.
 4. From under the plate, screw an M3 × 10 into each post. The first time, the screws cut their own thread in the PLA. Stop as soon as it's snug. You can take the shell off and refit it many times.
 
 ### Step 8: Wheels

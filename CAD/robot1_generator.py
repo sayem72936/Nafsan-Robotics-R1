@@ -43,7 +43,7 @@ PLATE_Y = 47.5                # half width   -> 95 mm wide
 PLATE_R = 10.0                # corner radius
 PLATE_T = 3.5                 # thickness
 M3 = 3.4                      # M3 clearance hole
-M3_TAP = 2.6                  # M3 self-tapping pilot hole
+M3_TAP = 2.9                  # M3 pilot hole: the screw cuts its own thread (2.6 printed too tight)
 
 # TT gear motor (yellow, double shaft) - measure yours and adjust if needed
 AXLE_X = 62.0                 # wheel axle distance from centre (wheelbase 124)

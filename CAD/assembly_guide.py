@@ -194,7 +194,7 @@ def main():
     it = h.painted(shell, "shell", O) + h.sr04(x_shift=-22) + h.switch_and_leds()
     shot(it, "guide_06_shell_prep.png", "Step 6 - Prepare the shell (seen from below)", [
         ("HC-SR04|push it forward into the eye holes|until it clicks behind the 2 hooks", (g.PLATE_X - 6 - 22, 18, ez - 10)),
-        ("Screw post x4|2.6 mm pilot hole", (70, 24.5, 4)),
+        ("Screw post x4|2.9 mm pilot hole", (70, 24.5, 4)),
         ("Hook finger x2|holds the sensor", (g.SR04_PCB_FRONT - 4, 24.0, ez - 8)),
         ("Rocker switch|press into the roof from outside", (*g.SWITCH_XY, 40)),
         ("5 mm LEDs|white at the front, red at the rear|a drop of glue holds them", (g.PLATE_X - 5, -31, 18.5)),

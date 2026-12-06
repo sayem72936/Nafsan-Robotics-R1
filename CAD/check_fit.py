@@ -17,8 +17,8 @@ import robot1_generator as g         # noqa: E402
 
 # contacts that are fine in real life
 EXPECTED = {
-    ("shell", "sscrews"): "the screws cut their thread in the 2.6 mm pilot holes",
-    ("plate", "bscrews"): "the board screws cut their thread in the 2.6 mm plate holes",
+    ("shell", "sscrews"): "the screws cut their thread in the 2.9 mm pilot holes",
+    ("plate", "bscrews"): "the board screws cut their thread in the 2.9 mm plate holes",
     ("wheels", "motors"): "the motor shaft goes into the wheel hub",
     ("motors", "motors"): "the wires of the front and rear motor meet at the same hole",
     ("battery", "straps"): "the battery lead runs under the strap",
