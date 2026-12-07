@@ -27,7 +27,7 @@ svg = []
 BAT, V5, GND = "#d32f2f", "#fb8c00", "#263238"
 COL = dict(ENA="#fdd835", ENB="#c0ca33", IN1="#43a047", IN2="#1e88e5", IN3="#8e24aa", IN4="#00acc1",
            TX="#00897b", RX="#d81b60", HEAD="#fafafa", BUZ="#6d4c41", TRIG="#3949ab", ECHO="#26a69a",
-           A2="#7cb342", A3="#29b6f6", A4="#ab47bc", TAIL="#ad1457")
+           A2="#7cb342", A3="#29b6f6", A4="#ab47bc", TAIL="#ad1457", IR="#78909c")
 
 
 def e(s):
@@ -124,7 +124,7 @@ UNO_TOP = {n: 18.796 + 2.54 * i for i, n in enumerate(["SCL", "SDA", "AREF", "GN
 UNO_TOP.update({f"D{7 - i}": 45.72 + 2.54 * i for i in range(8)})
 UNO_BOT = {n: 27.94 + 2.54 * i for i, n in enumerate(["NC", "IOREF", "RESET", "3V3", "5V", "GND", "GND2", "VIN"])}
 UNO_BOT.update({f"A{i}": 50.8 + 2.54 * i for i in range(6)})
-UNO_USED = {"GNDt", "D12", "D10", "D9", "D8", "D7", "D6", "D5", "D4", "D3", "D2",
+UNO_USED = {"GNDt", "D12", "D11", "D10", "D9", "D8", "D7", "D6", "D5", "D4", "D3", "D2",
             "5V", "GND", "GND2", "VIN", "A0", "A1", "A2", "A3", "A4", "A5"}
 
 
@@ -366,6 +366,27 @@ def tcrt(P):
     P.pin = {"VCC": P.pt(36, 4.46), "GND": P.pt(36, 7.0), "OUT": P.pt(36, 9.54)}
 
 
+# ---------------------------------------------------------------------- IR receiver module (KY-022 / VS1838B)
+IR_PINS = ["GND", "VCC", "OUT"]
+
+
+def ir_rx(P):
+    """Small IR receiver board seen from above, 3 pins pointing up (-v)."""
+    P.open()
+    R(0, 0, 15, 16, "url(#gPcbBlue)", 0.6, "#0d3c78", 0.25)
+    R(2.46, 0, 10.16, 2.54, "#1b1b1b", 0.2)
+    for i in range(3):
+        R(5.0 + 2.54 * i - 0.33, -3.6, 0.66, 3.8, "#ffca28", 0.1, "#b8860b", 0.08)
+    R(4.3, 9.0, 6.4, 6.2, "#1d1d1d", 0.6)                  # receiver body
+    C(7.5, 12.1, 2.3, "#3a3a3a", "#111", 0.2)              # its dome
+    C(12.8, 9.6, 0.7, "#ff5252", "#b71c1c", 0.12)          # LED
+    R(1.0, 9.2, 2.0, 1.0, "#263238")                       # resistor
+    P.close()
+    for i, n in enumerate(IR_PINS):
+        P.silk(5.0 + 2.54 * i, 3.2, n, 1.25, anchor="start", rot=90)
+    P.pin = {n: P.pt(5.0 + 2.54 * i, -3.6) for i, n in enumerate(IR_PINS)}
+
+
 # ---------------------------------------------------------------------- 2x 18650 holder
 def battery(P):
     P.open()
@@ -587,8 +608,13 @@ sw_top, sw_bot = rocker(404, 620)
 text(370, 620 + DY, "roof switch", 14, "end", "bold", "#37474f")
 text(370, 640 + DY, "(centre of the roof)", 12, "end", "normal", "#78909c")
 
-bz_plus, bz_minus = buzzer(860, 555)
-text(828, 555 + DY, "buzzer", 13, "end", "bold", "#37474f")
+bz_plus, bz_minus = buzzer(860, 572)
+text(828, 572 + DY, "buzzer", 13, "end", "bold", "#37474f")
+
+IR = Part(525, 585, 6)
+ir_rx(IR)
+label(545, 712, "IR receiver", "(optional)")
+text(545, 752 + DY, "KY-022 / VS1838B", 13, "middle", "normal", "#546e7a")
 
 # headlights (top right) and tail lights (bottom right)
 h1a, h1c = led(1770, 100, "white")
@@ -633,6 +659,15 @@ tag(780, 1090, "GND", GND)
 # buzzer
 wire([bz_plus, (P["D12"][0], bz_plus[1]), P["D12"]], COL["BUZ"], "solder", "dup")
 wire([bz_minus, (P["GNDt"][0], bz_minus[1]), P["GNDt"]], GND, "solder", "dup")
+
+# IR receiver: 5 V from the L298N's 5V terminal, GND onto the L298N ground wire, OUT to D11
+ip = IR.pin
+wire([ip["VCC"], (ip["VCC"][0], 534), (L.pin["5V"][0], 534), L.pin["5V"]], V5, "dup", "bare")
+tag(527, 534, "5 V", V5)
+wire([ip["GND"], (ip["GND"][0], 550), (444, 550)], GND, "dup", None)
+joint(444, 550)
+wire([ip["OUT"], (ip["OUT"][0], 522), (P["D11"][0], 522), P["D11"]], COL["IR"], "dup", "dup")
+tag(700, 522, "OUT → D11", COL["IR"])
 
 # ---------------------------------------------------------------------- 5V / GND rails (bottom, then up the right edge)
 Y5, YG = 1174, 1160
@@ -704,7 +739,7 @@ joint(XRG, 1390)
 
 # ---------------------------------------------------------------------- notes
 nx, ny = 30, 1200
-e(f'<rect x="{nx}" y="{ny + DY}" width="990" height="300" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>')
+e(f'<rect x="{nx}" y="{ny + DY}" width="990" height="330" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>')
 text(nx + 22, ny + DY + 28, "IMPORTANT", 17, "start", "bold", "#e65100")
 notes = [
     "1.  On the L298N, pull off the ENA and ENB jumpers (D5/D6 set the speed). Leave the 5V-EN jumper ON.",
@@ -713,8 +748,10 @@ notes = [
     "4.  Both motors on one side share one screw terminal pair, same way round (red to OUT1/OUT3).",
     "     A side runs backwards? Swap its two wires at the terminal, or set INVERT_LEFT / INVERT_RIGHT.",
     "5.  Grey dots: wires soldered together, covered with heat-shrink. Where wires only cross, they are",
-    "     NOT connected. The orange 5 V and black GND lines are the Uno's 5V and GND pins, shared out.",
+    "     NOT connected. Orange 5 V and black GND lines are the Uno's 5V and GND pins, shared out.",
     "6.  Uno pins in yellow are the ones used. Pin labels are the ones printed on each board.",
+    "7.  IR receiver: VCC to the L298N 5V terminal, GND to GND, OUT to D11. The pin order differs",
+    "     between boards (S / + / −, OUT / GND / VCC ...): go by the labels on yours.",
 ]
 for i, n in enumerate(notes):
     ind = 26 if n.startswith(" ") else 0
@@ -724,12 +761,13 @@ for i, n in enumerate(notes):
 lx, ly = 1350, 700
 e(f'<rect x="{lx}" y="{ly + DY}" width="560" height="350" rx="12" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>')
 text(lx + 20, ly + DY + 26, "WIRE COLOURS", 16, "start", "bold", "#e65100")
-leg = [(BAT, "7.4 V battery + (after the switch)"), (V5, "5 V from the Uno"), (GND, "GND / motor −"),
+leg = [(BAT, "7.4 V battery + (after the switch)"), (V5, "5 V (Uno 5V; IR: L298N 5V)"), (GND, "GND / motor −"),
        (COL["ENA"], "ENA → D5"), (COL["ENB"], "ENB → D6"), (COL["IN1"], "IN1 → D7"), (COL["IN2"], "IN2 → D8"),
        (COL["IN3"], "IN3 → D9"), (COL["IN4"], "IN4 → D10"), (COL["TX"], "HC-05 TXD → D2"),
        (COL["RX"], "HC-05 RXD ← D3 (divider)"), (COL["HEAD"], "Headlights ← D4"), (COL["BUZ"], "Buzzer ← D12"),
        (COL["TRIG"], "Trig ← A0"), (COL["ECHO"], "Echo → A1"), (COL["A2"], "Line left → A2"),
-       (COL["A3"], "Line centre → A3"), (COL["A4"], "Line right → A4"), (COL["TAIL"], "Tail lights ← A5")]
+       (COL["A3"], "Line centre → A3"), (COL["A4"], "Line right → A4"), (COL["TAIL"], "Tail lights ← A5"),
+       (COL["IR"], "IR receiver OUT → D11")]
 for i, (c, s) in enumerate(leg):
     cx = lx + 20 + (i // 10) * 280
     cy = ly + 58 + (i % 10) * 28

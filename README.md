@@ -2,13 +2,13 @@
 
 ![NAFSAN ROBOTICS R1](STL/preview_1_finished_robot.png)
 
-A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sensor is its eyes, it has a grille mouth, headlights and tail lights, and you drive it from an Android phone over Bluetooth.
+A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sensor is its eyes, it has a grille mouth, headlights and tail lights, and you drive it from an Android phone over Bluetooth, or with a small IR remote.
 
 | Folder | What's inside |
 |---|---|
 | `STL/` | **The final print files: 2 print beds (200 × 200 mm)**, already laid out and in print orientation, plus 3 preview pictures. Load and slice. |
 | `CAD/robot1_generator.py` | The parametric source. Edit numbers and run it (then `bed_layouts.py`, `shell_v2.py` and `release.py`) to rebuild the print files. Working files go to `CAD/build/`. |
-| `Arduino/Robot1_BT_Car/` | Arduino Uno sketch. It compiles cleanly: 8.4 KB flash, 363 B RAM. |
+| `Arduino/Robot1_BT_Car/` | Arduino Uno sketch. It compiles cleanly: 9.4 KB flash, 438 B RAM, no extra libraries. |
 | `PhoneApp/Robot1_Controller.aia` | Android controller app as an MIT App Inventor project. `build_aia.py` regenerates it. |
 | `Images/` | Rendered previews, the 2D design sheet (`robot1_2D_design_sheet.png`) and the wiring diagram. |
 
@@ -33,6 +33,7 @@ A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sen
 | 2 + 2 | 5 mm LEDs, white (head) and red (tail), plus 4 × 220 Ω | Optional |
 | 1 | Passive buzzer | Optional (horn and beeps) |
 | 3 | TCRT5000 IR line-sensor modules | Optional (line follow mode) |
+| 1 | IR receiver module (KY-022 or a 3-pin VS1838B board) + 17-key IR remote | Optional (drive with a remote). The usual Arduino-kit remote with arrows, OK, 0–9, * and #. |
 | 1 | 1 kΩ + 2 kΩ resistor | Voltage divider for HC-05 RX (**needed**) |
 | 8 | M3 × 25 **pan-head** screws + M3 nuts | Motors: 2 per motor, nuts go in the bracket nut traps. Low heads so the wheels don't rub. |
 | 12 | M3 × 10 screws | 4 for the shell (from under the plate into the shell posts) and 8 for the Uno and L298N (from the top, they cut their own thread in the plate; no nuts) |
@@ -228,6 +229,9 @@ For a sharp version that you can zoom or print, open `Images/robot1_wiring_diagr
 | Tail lights (2 red LEDs + 220 Ω) | Uno **A5** | Optional |
 | Buzzer (+) | Uno **D12** | Optional |
 | Line sensors **OUT** (left / centre / right) | Uno **A2 / A3 / A4** | Optional. VCC to 5V, GND to GND. |
+| IR receiver **OUT** (S) | Uno **D11** | Optional. VCC (+) to the L298N **5V** terminal, GND (−) to GND. The pin order differs between boards, so go by the labels on yours. |
+
+**Where the IR receiver goes:** it needs to see the remote. Hot-glue it under one of the honeycomb holes in the roof, dome facing up through the hole. Indoors the signal bounces off walls and the ceiling, so it works from almost any direction. Use jumper wires long enough to lift the shell off.
 
 Wire both motors on one side the same way round. If a side drives backwards, swap its two wires at the L298N, or set `INVERT_LEFT` / `INVERT_RIGHT` to `true` in the sketch.
 
@@ -246,6 +250,7 @@ You can also test from the Arduino IDE's **Serial Monitor** at 9600 baud by typi
 - **Line Follow:** it follows a black line (about 15–25 mm wide tape) using the 3 IR sensors.
 - **Failsafe:** the Robot 1 app repeats the held button every 200 ms. If the phone disconnects, the robot stops within 0.7 s.
 - **Telemetry:** the robot sends the distance it measures back to the app, where it shows live.
+- **IR remote:** works alongside the app. Hold an arrow to drive and let go to stop; the obstacle stop works the same as with the app.
 
 **Command set.** Each command is one character. The set matches the common "Bluetooth RC car" apps, so those apps work too.
 
@@ -255,6 +260,17 @@ You can also test from the Arduino IDE's **Serial Monitor** at 9600 baud by typi
 | 0 – 9, q | speed 10 % … 100 % | W/w, U/u | headlights, tail lights on/off |
 | V/v | horn on/off | X/x | auto mode on/off |
 | M, A, N | manual, avoid, line-follow mode | D | stop everything |
+
+**IR remote keys** (the common 17-key remote):
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| ▲ ▼ ◀ ▶ | drive while held | OK | stop |
+| 1 3 7 9 | curves: fwd-left, fwd-right, back-left, back-right | 2 / 8 | faster / slower |
+| 4 / 6 / 0 | avoid / line-follow / manual mode | 5 | horn while held |
+| * | lights on/off | # | stop everything |
+
+**A different remote?** Open the Serial Monitor at 9600 baud. Every key press prints its code, for example `IR address 0x0  code 0x46`. Put your remote's codes in the `IR_KEYS` table near the top of the sketch. If its address isn't 0, set `IR_ADDRESS` to it, or to `-1` to accept any remote. The robot understands NEC remotes, which most cheap remotes are.
 
 ## 7. Phone app (Android)
 
@@ -280,7 +296,9 @@ The app layout:
 
 | Problem | Fix |
 |---|---|
-| The robot doesn't respond | Check that HC-05 TXD goes to D2 and RXD goes to D3 through the divider. The HC-05 LED should blink slowly once connected. |
+| The robot doesn't respond | Check that HC-05 TXD goes to D2 and RXD goes to D3 through the divider. The HC-05 LED blinks fast while waiting and blinks twice every 2 s once connected. |
+| The phone can't find the HC-05 | iPhones can't use it (Android only). On Android, also look under *Paired devices*, and turn on *Developer options → Show Bluetooth devices without names*. If a scanner app such as nRF Connect doesn't show it either, it's set to master mode: in AT mode, send `AT+ROLE=0`. |
+| The IR remote does nothing | Open the Serial Monitor (9600). No `IR ...` line when you press a key: check OUT → D11 and the receiver's VCC/GND, and that the L298N 5V-EN jumper is on and the roof switch is on. Lines appear but say `(not used)`: put those codes in `IR_KEYS`. |
 | The robot spins instead of going forward | One side is reversed. Swap that side's wires or set `INVERT_LEFT` / `INVERT_RIGHT`. |
 | The motors hum but don't turn | The speed is too low or the battery is flat. Use the slider at 5 or more, or charge the 18650s. |
 | The Uno resets when the motors start | The battery is weak. Make sure grounds are common, and add a 470 µF capacitor across L298N 12V/GND. |
