@@ -315,3 +315,5 @@ The app layout:
 - **Code** (`CAD/`, `Arduino/`, `PhoneApp/`): MIT.
 
 See [LICENSE](LICENSE) for the full text.
+
+Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino.
