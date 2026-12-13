@@ -1,0 +1,24 @@
+Camera mast
+  Checks
+    mast base: 3.7 cm3, 1 piece(s)  OK
+    mast: 6.4 cm3, 1 piece(s)  OK
+    ESP32-CAM cradle: 2.4 cm3, 1 piece(s)  OK
+    phone holder: 13.7 cm3, 1 piece(s)  OK
+    mast base: clear of body shell
+    roof screws/nuts: clear of Uno + battery + L298N
+    mast base: clear of roof switch
+    mast tilts -30..+30 deg: clear
+    mast tongue in the base hinge: overlap 0.00 mm3
+  ALL CHECKS PASSED
+  STL files
+  mast_base.stl                             1276 tris    31.0 x   25.0 x  17.5 mm  vol    3.7 cm3  genus 6
+  mast.stl                                   832 tris    81.5 x   14.5 x  12.0 mm  vol    6.4 cm3  genus 3
+  esp32cam_cradle.stl                        428 tris    59.0 x   32.0 x  12.0 mm  vol    2.4 cm3  genus 1
+  phone_holder.stl                           816 tris    64.0 x   70.0 x  23.5 mm  vol   13.7 cm3  genus 3
+    bed layout 188 x 110 mm (fits 200 x 200)
+  BED_camera_mast_all_parts.stl             3352 tris   187.5 x  110.0 x  23.5 mm  vol   26.4 cm3  genus 10
+  Pictures
+  image bed_layout.png
+  image R1_with_camera_mast.png
+  image R1_with_phone_holder.png
+EXIT 0

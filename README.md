@@ -8,8 +8,9 @@ A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sen
 |---|---|
 | `STL/` | **The final print files: 2 print beds (200 × 200 mm)**, already laid out and in print orientation, plus 3 preview pictures. Load and slice. |
 | `CAD/robot1_generator.py` | The parametric source. Edit numbers and run it (then `bed_layouts.py`, `shell_v2.py` and `release.py`) to rebuild the print files. Working files go to `CAD/build/`. |
-| `Arduino/Robot1_BT_Car/` | Arduino Uno sketch. It compiles cleanly: 9.4 KB flash, 438 B RAM, no extra libraries. |
+| `Arduino/Robot1_BT_Car/` | Arduino Uno sketch. It compiles cleanly: 11.0 KB flash, 501 B RAM, no extra libraries. |
 | `PhoneApp/Robot1_Controller.aia` | Android controller app as an MIT App Inventor project. `build_aia.py` regenerates it. |
+| `R1 Add-on Packs/` | **5 bolt-on upgrades**: pan sonar head, front gripper, tank tracks, camera mast, front plate pack (bump bumper, sumo wedge, ball scoop). See [its README](R1%20Add-on%20Packs/README.md). |
 | `Images/` | Rendered previews, the 2D design sheet (`robot1_2D_design_sheet.png`) and the wiring diagram. |
 
 **2D design sheet:** top, side, front and rear views drawn to scale with the main dimensions, plus an inside view (shell removed) and the underside. Every part is numbered and listed (`CAD/design_sheet.py` regenerates it).
@@ -60,6 +61,13 @@ Print everything in **2 jobs**. Both files are in `STL/`, already laid out for a
 - The spacers get the same 25 % infill as the plate. That's fine for them. For 100 % infill, set a per-object override in the slicer.
 - The plate prints upside down, so the roof of the HC-05 pocket is a flat 16 mm bridge. PLA bridges that fine; no supports needed.
 - The robot uses the **wheels that came with your TT motors**, so there are no wheels to print.
+
+### Studs that fit LEGO® bricks: 2 × 4 on top, 2 × 4 underneath
+
+- **On top: 8 studs** (2 × 4), standard 4.8 mm studs on the standard 8 mm brick grid, in the roof, at the back next to the power switch. The body shell prints roof-down, so the studs stand in a pocket 1.8 mm deep with their tops level with the roof: the roof still prints flat, without supports. Push a 2 × 4 LEGO® brick or plate into the pocket, then build as big as you like on top of it.
+- **Underneath: 8 sockets** (2 × 4), under the chassis plate, behind the battery (the NAFSAN ROBOTICS R1 badge is now in front of the battery). They take the studs of a 2 × 4 brick or plate from below. (Studs pointing down can't print, because the floor lies on the print bed.)
+- Eight points hold far better than two, so the mount carries bigger builds: a rider, a sensor holder, a flag, a cargo box, a trailer hitch or your own add-on.
+- Too tight or too loose with your bricks? Change `STUD_D` (studs) or `SOCKET_D` (sockets) in `CAD/lego.py` and re-run the generator; the notes at the top of that file say which way to go. `check_fit.py` checks that both spots are flat and solid and that a 2 × 4 brick on them stays clear of everything that moves.
 
 ### Branding
 
@@ -292,6 +300,7 @@ The app layout:
 - **MANUAL**, **AUTO AVOID** and **LINE FOLLOW** buttons.
 - **LIGHTS** toggle and a **HORN** button you hold.
 - Live distance from the robot's ultrasonic eyes.
+- **ADD-ONS**: CLAW and ARM for the front gripper, ◀ LOOK / LOOK ▶ for the pan sonar head (they do nothing when the add-on isn't fitted).
 
 **No App Inventor?** The robot also works with free Play-Store apps such as **"Arduino Bluetooth RC Car"** or **"Serial Bluetooth Terminal"**, because they send the same characters. With those apps the 0.7 s failsafe is off.
 
@@ -309,6 +318,17 @@ Android.
    and the HM-10's LED stops blinking.
 
 The robot's controls are the same as in the Android app above.
+
+## Add-on packs
+
+The `R1 Add-on Packs/` folder has 5 upgrades that bolt on through the roof honeycomb, the bumper screws or the wheel shafts. Nothing on the R1 needs reprinting.
+
+| | | | | |
+|---|---|---|---|---|
+| ![pan head](R1%20Add-on%20Packs/1%20-%20Pan%20Sonar%20Head/Images/R1_with_pan_head.png) | ![gripper](R1%20Add-on%20Packs/2%20-%20Front%20Gripper/Images/R1_gripper_lifted.png) | ![tracks](R1%20Add-on%20Packs/3%20-%20Tank%20Tracks/Images/R1_with_tank_tracks.png) | ![camera mast](R1%20Add-on%20Packs/4%20-%20Camera%20Mast/Images/R1_with_camera_mast.png) | ![bump bumper](R1%20Add-on%20Packs/5%20-%20Front%20Plate%20Pack/Images/R1_with_bump_bumper.png) |
+| Pan sonar head | Front gripper | Tank tracks | Camera mast | Front plate pack |
+
+The sketch already supports them: set the add-on's pin under *add-on packs* at the top of `Robot1_BT_Car.ino` (each one is `-1`, off, until you do).
 
 ## 8. Troubleshooting
 
@@ -335,4 +355,4 @@ The robot's controls are the same as in the Android app above.
 
 See [LICENSE](LICENSE) for the full text.
 
-Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino.
+Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this project.

@@ -24,7 +24,7 @@ BORDER = 4.0          # solid frame left round every panel
 
 def roof_holes():
     """Same honeycomb as the v1 vents (x = 24 + i * 6.6), spread over the roof.
-    Kept solid: the NAFSAN badge, the switch, the 2 front screw posts and the strip over the HC-SR04."""
+    Kept solid: the NAFSAN badge, the 2 x 4 brick studs, the switch, the 2 front screw posts and the strip over the HC-SR04."""
     H = g.SHELL_H
     out = []
     for i in range(-14, 9):
@@ -36,6 +36,8 @@ def roof_holes():
             if -31 <= x <= 12.5 and abs(y) <= 32:                       # badge panel
                 continue
             if abs(x - g.SWITCH_XY[0]) <= 15.6 and abs(y - g.SWITCH_XY[1]) <= 12.5:   # rocker switch
+                continue
+            if g.lego.near(x, y, g.ROOF_MOUNT, g.lego.PAD_GROW + RC + 1.0):   # sunk brick studs
                 continue
             if any(math.hypot(x - cx, y - cy) < 3.5 + 2.0 + RC for cx, cy in g.COLUMNS):
                 continue

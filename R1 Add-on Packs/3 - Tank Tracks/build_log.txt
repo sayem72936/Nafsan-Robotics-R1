@@ -1,0 +1,23 @@
+Tank tracks
+  pitch radius 26.96 mm, axle distance 126 mm (motors slide out 1.0 mm each), track 35 links per side
+    track link: 1.5 cm3, 1 piece(s)  OK
+    sprocket: 32.1 cm3, 1 piece(s)  OK
+  Checks
+    front sprocket: links engage the teeth, overlap 0.00 mm3
+    rear  sprocket: links engage the teeth, overlap 0.00 mm3
+    left track: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, electronics, motor screws, front bumper
+    right track: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, electronics, motor screws, front bumper
+    ground -45.6 (stock wheels -43.8): the robot sits 1.9 mm higher; line sensors 5.0 mm above the floor
+  ALL CHECKS PASSED
+  STL files
+  sprocket_print_x4.stl                     7220 tris    58.6 x   59.2 x  26.0 mm  vol   32.1 cm3  genus 7
+  track_link_print_x70.stl                   760 tris    17.4 x   26.0 x  10.4 mm  vol    1.5 cm3  genus 3
+    links bed 146 x 142 mm
+  BED_track_links_x35_print_twice.stl      26600 tris   145.8 x  142.0 x  10.4 mm  vol   54.0 cm3  genus 71
+  BED_sprockets_x4.stl                     28880 tris   124.6 x  125.2 x  26.0 mm  vol  128.4 cm3  genus 25
+  Pictures
+  image R1_with_tank_tracks.png
+  image R1_tracks_side.png
+  image sprocket_and_link.png
+  image bed_links.png
+EXIT 0

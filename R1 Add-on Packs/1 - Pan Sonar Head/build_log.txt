@@ -1,0 +1,27 @@
+Pan sonar head
+  Checks
+    base + tower: 11.3 cm3, 1 piece(s)  OK
+    head: 20.1 cm3, 1 piece(s)  OK
+    eye cap (cable): 1.0 cm3, 1 piece(s)  OK
+    eye cap (blank): 1.0 cm3, 1 piece(s)  OK
+    base + tower: clear of body shell
+    servo in tower: clear of base + tower
+    roof screws/nuts: clear of electronics (L298N heatsink)
+    head turns -90..+90 deg: clear
+    HC-SR04 in the head: clear of head
+    eye cap left : overlap with shell 1.6 mm3 (crush ribs only, expect < 3)
+    eye cap right: overlap with shell 2.4 mm3 (crush ribs only, expect < 3)
+  ALL CHECKS PASSED
+  STL files
+  pan_base_tower.stl                        1916 tris    47.0 x   42.0 x  19.9 mm  vol   11.3 cm3  genus 6
+  pan_head.stl                              6862 tris    49.0 x   57.0 x  28.0 mm  vol   20.1 cm3  genus 17
+  eye_cap_cable_LEFT.stl                     800 tris    20.8 x   19.5 x   5.7 mm  vol    1.0 cm3  genus 0
+  eye_cap_blank_RIGHT.stl                   1256 tris    20.8 x   20.8 x   5.7 mm  vol    1.0 cm3  genus 0
+    bed layout 162 x 57 mm (fits 200 x 200)
+  BED_pan_sonar_head_all_parts.stl         10834 tris   161.6 x   57.0 x  28.0 mm  vol   33.5 cm3  genus 20
+  Pictures
+  image bed_layout.png
+  image R1_with_pan_head.png
+  image R1_pan_head_looking_left.png
+  image parts_exploded.png
+EXIT 0

@@ -1,0 +1,26 @@
+Front plate pack
+  Checks
+    bump bumper: 14.8 cm3, 1 piece(s)  OK
+    sumo wedge: 21.5 cm3, 1 piece(s)  OK
+    ball scoop: 18.1 cm3, 1 piece(s)  OK
+    bump bumper: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, wheels
+    sumo wedge: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, wheels
+    ball scoop: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, wheels
+    micro switches: clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, wheels, bump bumper
+    flexure: bar + leaves joined to the frame only at the leaf roots: OK
+    spring 1.56 N/mm (about 156 g per mm), stops after 2.0 mm, leaf strain 0.53 % (PLA is fine below ~1 %)
+    sumo wedge: edge 1.0 mm above the floor, reaches x = 124
+    ball scoop: opening 42.2 mm for a 40 mm ball; ball inside clear of the scoop: 0.00 mm3
+  ALL CHECKS PASSED
+  STL files
+  bump_bumper.stl                           2772 tris    35.0 x   92.0 x  16.9 mm  vol   14.8 cm3  genus 3
+  sumo_wedge.stl                            1094 tris    49.0 x   92.0 x  42.8 mm  vol   21.5 cm3  genus 2
+  ball_scoop.stl                            2004 tris    67.4 x   74.0 x  41.8 mm  vol   18.1 cm3  genus 2
+  Pictures
+    bed layout 35 x 92 mm (fits 200 x 200)
+  image bed_bump_bumper.png
+  image R1_with_bump_bumper.png
+  image R1_with_sumo_wedge.png
+  image R1_with_ball_scoop.png
+  image bump_bumper_top.png
+EXIT 0

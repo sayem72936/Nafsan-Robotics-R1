@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hardware_models as h          # noqa: E402
 import robot1_generator as g         # noqa: E402
+import lego                          # noqa: E402
 
 # contacts that are fine in real life
 EXPECTED = {
@@ -192,6 +193,28 @@ def collision_check():
     return ok
 
 
+def lego_check():
+    """2 x 4 brick on the sunk roof studs (v1 and v2 shell) and in the under sockets."""
+    import shell_v2
+    fails = []
+
+    def report(name, ok, detail=""):
+        print(f"  {'OK  ' if ok else 'FAIL'} {name}  {detail}")
+        if not ok:
+            fails.append(name)
+    G = assembly_groups()
+    others = [(k, m) for k, m in G.items() if k not in ("plate", "shell")]
+    z = g.PLATE_T + g.SHELL_H
+    for label, shell in (("v1 shell", g.body_shell()), ("v2 honeycomb shell", shell_v2.shell_v2())):
+        print(f"  -- {label}")
+        lego.mount_checks(report, shell, g.ROOF_MOUNT, z, g.chassis_plate(), g.UNDER_MOUNT, 0.0, sunk=True,
+                          others=others)
+    ground = g.SHAFT_Z - g.ROLL_R
+    report("a 2 x 4 brick in the under sockets stays clear of the ground", -lego.BRICK_H > ground + 5,
+           f"{-ground:.0f} mm under the plate")
+    return not fails
+
+
 if __name__ == "__main__":
     print("Printed parts:")
     a = solid_check()
@@ -199,4 +222,6 @@ if __name__ == "__main__":
     b = collision_check()
     print("Clearances:")
     c = clearance_check()
+    print("Brick mounts (fit LEGO(R) bricks):")
+    c = lego_check() and c
     print("\nALL CHECKS PASSED" if a and b and c else "\nSOME CHECKS FAILED")

@@ -25,6 +25,8 @@ from functools import lru_cache
 import numpy as np
 from manifold3d import CrossSection, FillRule, JoinType, Manifold, OpType
 
+import lego
+
 import text3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,6 +81,10 @@ SHAFT_D = 5.45                # TT shaft diameter (with a little play)
 SHAFT_FLAT = 3.75             # TT shaft across flats
 
 # body shell
+# ---- brick-compatible mounts (fit LEGO(R) bricks, see lego.py) ----
+# The shell prints roof-down, so its studs are SUNK: they stand in a pocket, tops flush with the roof.
+ROOF_MOUNT = (-45.5, 22.5, 90.0)              # 2 x 4 studs in the roof, beside the power switch (x, y, turn)
+UNDER_MOUNT = (-63.5, 0.0, 90.0)             # 2 x 4 sockets under the plate, behind the battery
 SHELL_H = 52.0
 SHELL_WALL = 2.4
 SHELL_TOP = dict(x0=-70.0, x1=PLATE_X, y=37.5, r=10.0)
@@ -305,18 +311,18 @@ def chassis_plate():
     for x in (HC05_C[0] - hw - 1.6, HC05_C[0] + hw + 1.6):
         cut.append(rrect(x - 1.1, x + 1.1, -2.8, 2.8, 0.8).extrude(PLATE_T + 2).translate((0, 0, -1)))
     # decorative vent / weight-saving slots in the free area under the L298N
-    for i in range(4):
+    for i in range(2):                       # (the front 2 made room for the underside badge)
         x = L298_C[0] - 12 + i * 8
         cut.append(rrect(x - 2, x + 2, -11, 11, 2).extrude(PLATE_T + 2).translate((0, 0, -1)))
     # engraved arrow on the underside showing FRONT
     arrow = CrossSection([[(55, -6), (63, -6), (63, -11), (75, 0), (63, 11), (63, 6), (55, 6)]])
     cut.append(arrow.extrude(1.0).translate((0, 0, -0.01)))
-    # NAFSAN ROBOTICS R1 engraved on the underside, behind the battery
+    # NAFSAN ROBOTICS R1 engraved on the underside, in front of the battery
     badge = plate_badge()
     if badge is not None:
         cut.append(badge.extrude(SMALL_DEPTH + 1.0).translate((0, 0, -1.0)))
 
-    return Manifold.batch_boolean([union(add), union(cut)], OpType.Subtract)
+    return lego.cut_sockets(Manifold.batch_boolean([union(add), union(cut)], OpType.Subtract), UNDER_MOUNT[0], UNDER_MOUNT[1], 0.0, UNDER_MOUNT[2])
 
 
 def glyph_R1():
@@ -365,11 +371,11 @@ def roof_badge():
 
 
 def plate_badge():
-    """Underside of the chassis plate, behind the battery; reads when the robot is turned over
+    """Underside of the chassis plate, in front of the battery (the brick sockets are behind it); reads when the robot is turned over
     (front pointing away from you). (u, v) -> (x = v, y = u)."""
     try:
-        return (_text(BRAND_TOP, 6.0, BLACK, 0.06, lambda u, v: (-70.0 + v, u)) +
-                _text(f"{BRAND_SUB} {MODEL}", 4.0, BOLD, 0.10, lambda u, v: (-77.5 + v, u)))
+        return (_text(BRAND_TOP, 6.0, BLACK, 0.06, lambda u, v: (46.5 + v, u)) +
+                _text(f"{BRAND_SUB} {MODEL}", 4.0, BOLD, 0.10, lambda u, v: (41.0 + v, u)))
     except (FileNotFoundError, ValueError, KeyError):
         return None
 
@@ -535,7 +541,7 @@ def body_shell(stripes=True):
             cut.append(skin ^ band)
 
     shell = union(add) - union(cut)
-    return shell.translate((0, 0, PLATE_T))
+    return lego.add_sunk_studs(shell.translate((0, 0, PLATE_T)), ROOF_MOUNT[0], ROOF_MOUNT[1], PLATE_T + SHELL_H, ROOF_MOUNT[2])
 
 
 def bumper_curve(y):

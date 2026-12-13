@@ -1,0 +1,25 @@
+Front gripper
+  Checks
+    gripper base: 8.7 cm3, 1 piece(s)  OK
+    gripper arm: 14.5 cm3, 1 piece(s)  OK
+    claw jaw: 4.3 cm3, 1 piece(s)  OK
+    pivot spacer: 0.2 cm3, 1 piece(s)  OK
+    gripper base (bumper removed): clear of chassis plate, body shell, line-sensor bracket, line sensors, motors, wheels
+    lift servo: clear of gripper base
+    claw servo: clear of gripper arm
+    arm lifts 0..55 deg: clear
+    claw closes 0..70 deg: clear
+    claw opening 42.5 mm, fingers 2.0 mm above the floor, lifted 44 mm at 55 deg
+  ALL CHECKS PASSED
+  STL files
+  gripper_base.stl                          2134 tris    48.0 x   72.0 x  14.7 mm  vol    8.7 cm3  genus 6
+  gripper_arm.stl                           1528 tris    46.8 x   58.8 x  75.0 mm  vol   14.5 cm3  genus 7
+  claw_jaw.stl                               618 tris    46.0 x   12.2 x  28.9 mm  vol    4.3 cm3  genus 1
+  pivot_spacer.stl                           320 tris     9.0 x    9.0 x   3.4 mm  vol    0.2 cm3  genus 1
+    bed layout 174 x 72 mm (fits 200 x 200)
+  BED_front_gripper_all_parts.stl           4600 tris   173.7 x   72.0 x  75.0 mm  vol   27.7 cm3  genus 12
+  Pictures
+  image bed_layout.png
+  image R1_with_gripper.png
+  image R1_gripper_lifted.png
+EXIT 0

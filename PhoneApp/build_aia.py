@@ -98,12 +98,25 @@ def build_scm():
             button("btnHorn", "\U0001F4E2 HORN", PANEL, -1046, 55, 14),
         ]),
         label("lblMode", "Mode: Manual", 14, "&HFF90A4AE"),
+        gap("gap5", 10),
+        label("lblAddons", "ADD-ONS  (gripper / pan sonar head)", 12, "&HFF90A4AE", True),
+        hrow("rowAddon1", [
+            button("btnClaw", "\u270B CLAW: OPEN", PANEL, -1046, 55, 14),
+            comp("Label", "spa1", 4, Width=10, Text=""),
+            button("btnArm", "\u2B07 ARM: DOWN", PANEL, -1046, 55, 14),
+        ]),
+        gap("gap6", 8),
+        hrow("rowAddon2", [
+            button("btnLookL", "\u25C0 LOOK", PANEL, -1046, 55, 14),
+            comp("Label", "spa2", 4, Width=10, Text=""),
+            button("btnLookR", "LOOK \u25B6", PANEL, -1046, 55, 14),
+        ]),
         comp("BluetoothClient", "BluetoothClient1", 5, DelimiterByte=10),
         comp("Clock", "Clock1", 3, TimerInterval=200),
     ]
     form = comp("Form", "Screen1", 27, AppName=PROJ, Title="Robot 1 Controller", BackgroundColor=DARKBG,
                 AlignHorizontal=3, Scrollable="True", ScreenOrientation="portrait", Sizing="Responsive",
-                VersionName="1.0", PrimaryColor=ORANGE, PrimaryColorDark="&HFFE65100", AccentColor=CYAN,
+                VersionName="1.1", VersionCode=2, PrimaryColor=ORANGE, PrimaryColorDark="&HFFE65100", AccentColor=CYAN,
                 Theme="AppTheme", ShowListsAsJson="True")
     form["Uuid"] = "0"
     form["$Components"] = comps
@@ -218,6 +231,8 @@ def build_bky():
     B.append(gdecl("cmd", text("S"), 20, 20))
     B.append(gdecl("held", boolean(False), 20, 70))
     B.append(gdecl("lights", boolean(False), 20, 120))
+    B.append(gdecl("claw", boolean(False), 420, 20))
+    B.append(gdecl("arm", boolean(False), 420, 70))
 
     # procedure send(c)
     body = if_(CONNECTED, [method("BluetoothClient", "BluetoothClient1", "SendText",
@@ -294,6 +309,22 @@ def build_bky():
     B.append(event("Button", "btnHorn", "TouchDown", [send(text("V"))], 820, 980))
     B.append(event("Button", "btnHorn", "TouchUp", [send(text("v"))], 820, 1040))
 
+    # add-ons: claw and arm toggle, the pan head looks while a LOOK button is held
+    B.append(event("Button", "btnClaw", "Click", [
+        gset("claw", negate(gget("claw"))),
+        send(choose(gget("claw"), text("C"), text("O"))),
+        setp("Button", "btnClaw", "Text",
+             choose(gget("claw"), text("\u270A CLAW: CLOSED"), text("\u270B CLAW: OPEN")))], 1220, 20))
+    B.append(event("Button", "btnArm", "Click", [
+        gset("arm", negate(gget("arm"))),
+        send(choose(gget("arm"), text("E"), text("e"))),
+        setp("Button", "btnArm", "Text",
+             choose(gget("arm"), text("\u2B06 ARM: UP"), text("\u2B07 ARM: DOWN")))], 1220, 180))
+    B.append(event("Button", "btnLookL", "TouchDown", [send(text("<"))], 1220, 340))
+    B.append(event("Button", "btnLookL", "TouchUp", [send(text("^"))], 1220, 400))
+    B.append(event("Button", "btnLookR", "TouchDown", [send(text(">"))], 1220, 460))
+    B.append(event("Button", "btnLookR", "TouchUp", [send(text("^"))], 1220, 520))
+
     # start/stop the 200 ms clock with the connection
     B.append(event("Form", "Screen1", "Initialize", [
         setp("Clock", "Clock1", "TimerEnabled", boolean(True))], 820, 1120))
@@ -309,8 +340,8 @@ name={PROJ}
 assets=../assets
 source=../src
 build=../build
-versioncode=1
-versionname=1.0
+versioncode=2
+versionname=1.1
 useslocation=False
 aname=Robot1 Controller
 sizing=Responsive
