@@ -23,7 +23,7 @@ A compact 4-wheel-drive robot with a friendly "face": the HC-SR04 ultrasonic sen
 | Qty | Part | Notes |
 |---|---|---|
 | 1 | Arduino Uno R3 | |
-| 1 | HC-05 or HC-06 Bluetooth module | On its 6-pin or 4-pin breakout board |
+| 1 | Bluetooth module: **HC-05 / HC-06** (Android only) **or HM-10** (iPhone and Android) | On its 6-pin or 4-pin breakout board |
 | 1 | L298N dual H-bridge module | Red board, 43 × 43 mm |
 | 4 | TT gear motors (yellow, 3–6 V, double shaft) | |
 | 4 | Wheels that came with the TT motors (65 mm, rubber tyres) | Nothing to print for the wheels |
@@ -231,6 +231,9 @@ For a sharp version that you can zoom or print, open `Images/robot1_wiring_diagr
 | Line sensors **OUT** (left / centre / right) | Uno **A2 / A3 / A4** | Optional. VCC to 5V, GND to GND. |
 | IR receiver **OUT** (S) | Uno **D11** | Optional. VCC (+) to the L298N **5V** terminal, GND (−) to GND. The pin order differs between boards, so go by the labels on yours. |
 
+**HM-10 instead of the HC-05 (for iPhones):** connect it exactly the same way: the same four wires on the same pins, with the same divider on RXD, at the same 9600 baud. The Arduino code doesn't change. Choose an HM-10 (or a BT05 / JDY-08 clone) on a breakout board marked VCC 3.6–6 V, so it can run from 5 V.
+
+
 **Where the IR receiver goes:** it needs to see the remote. Hot-glue it under one of the honeycomb holes in the roof, dome facing up through the hole. Indoors the signal bounces off walls and the ceiling, so it works from almost any direction. Use jumper wires long enough to lift the shell off.
 
 Wire both motors on one side the same way round. If a side drives backwards, swap its two wires at the L298N, or set `INVERT_LEFT` / `INVERT_RIGHT` to `true` in the sketch.
@@ -272,7 +275,7 @@ You can also test from the Arduino IDE's **Serial Monitor** at 9600 baud by typi
 
 **A different remote?** Open the Serial Monitor at 9600 baud. Every key press prints its code, for example `IR address 0x0  code 0x46`. Put your remote's codes in the `IR_KEYS` table near the top of the sketch. If its address isn't 0, set `IR_ADDRESS` to it, or to `-1` to accept any remote. The robot understands NEC remotes, which most cheap remotes are.
 
-## 7. Phone app (Android)
+## 7. Phone app (Android, or iPhone with an HM-10)
 
 1. Go to **https://ai2.appinventor.mit.edu** (free, sign in with a Google account).
 2. Choose **Projects → Import project (.aia) from my computer** and pick `PhoneApp/Robot1_Controller.aia`.
@@ -292,18 +295,34 @@ The app layout:
 
 **No App Inventor?** The robot also works with free Play-Store apps such as **"Arduino Bluetooth RC Car"** or **"Serial Bluetooth Terminal"**, because they send the same characters. With those apps the 0.7 s failsafe is off.
 
+### iPhone, or Android with an HM-10: the NAFSAN Robots app
+
+iPhones can't talk to an HC-05 / HC-06; Apple only lets apps use Bluetooth LE. Fit an **HM-10** module instead
+(see Wiring) and use the free **NAFSAN Robots** app (coming to the App Store and Google Play). It also works on
+Android.
+
+1. Switch the robot on. **Don't** pair the HM-10 in the phone's Bluetooth settings, because the app connects to
+   it directly.
+2. Open **NAFSAN Robots**. Pick **Robot 1** as the robot and **Arduino** as the brain, then pick
+   **HM-10** as the Bluetooth module.
+3. Tap **CONNECT**, wait a few seconds and tap **HMSoft** (or **BT05**) in the list. The status turns green,
+   and the HM-10's LED stops blinking.
+
+The robot's controls are the same as in the Android app above.
+
 ## 8. Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | The robot doesn't respond | Check that HC-05 TXD goes to D2 and RXD goes to D3 through the divider. The HC-05 LED blinks fast while waiting and blinks twice every 2 s once connected. |
-| The phone can't find the HC-05 | iPhones can't use it (Android only). On Android, also look under *Paired devices*, and turn on *Developer options → Show Bluetooth devices without names*. If a scanner app such as nRF Connect doesn't show it either, it's set to master mode: in AT mode, send `AT+ROLE=0`. |
+| The phone can't find the HC-05 | iPhones can't use it (Android only); use an HM-10 instead. On Android, also look under *Paired devices*, and turn on *Developer options → Show Bluetooth devices without names*. If a scanner app such as nRF Connect doesn't show it either, it's set to master mode: in AT mode, send `AT+ROLE=0`. |
 | The IR remote does nothing | Open the Serial Monitor (9600). No `IR ...` line when you press a key: check OUT → D11 and the receiver's VCC/GND, and that the L298N 5V-EN jumper is on and the roof switch is on. Lines appear but say `(not used)`: put those codes in `IR_KEYS`. |
 | The robot spins instead of going forward | One side is reversed. Swap that side's wires or set `INVERT_LEFT` / `INVERT_RIGHT`. |
 | The motors hum but don't turn | The speed is too low or the battery is flat. Use the slider at 5 or more, or charge the 18650s. |
 | The Uno resets when the motors start | The battery is weak. Make sure grounds are common, and add a 470 µF capacitor across L298N 12V/GND. |
 | The robot stops in front of nothing | The ultrasonic sensor is seeing the floor or a tilted wall. Make sure the sensor has clicked in behind both hooks, with both eyes fully in their holes. |
 | A wheel is loose on the shaft | Fit the small screw that came with the wheels through the hub into the shaft. |
+| The app can't find the HM-10 | Turn Bluetooth on, and on Android also allow "Nearby devices" (on older phones, Location). The module shows as **HMSoft**, **BT05** or **JDY-08**; don't pair it in Settings. Its LED blinks while waiting and stays on once connected. |
 
 ![underside](Images/robot1_underside.png)
 
